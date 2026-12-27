@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+_scratch/
+shots/
+results/
+batch_results/
+*_report.md
+.pytest_cache/
+backups/
+.venv/
+build/
+dist/
+release/
+*.local.txt
+
+# stray temporary folders from test runs
+/tmp*/

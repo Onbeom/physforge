@@ -1,0 +1,91 @@
+{
+  "format": "physforge.case",
+  "format_version": "1.0",
+  "physics": "cfd",
+  "name": "cavity_re100",
+  "description": "위쪽 벽이 1 m/s로 움직이는 정사각형 공동. Ghia(1982) 데이터와 비교할 수 있습니다.",
+  "geometry": {
+    "type": "box",
+    "dimension": 2,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      1.0,
+      1.0
+    ],
+    "obstacles": []
+  },
+  "mesh": {
+    "cells": [
+      48,
+      48
+    ],
+    "grading": [
+      {
+        "type": "uniform"
+      },
+      {
+        "type": "uniform"
+      }
+    ]
+  },
+  "material": {
+    "name": "custom",
+    "density": 1.0,
+    "viscosity": 0.01
+  },
+  "model": {
+    "flow": "incompressible",
+    "time": "steady",
+    "turbulence": "laminar",
+    "gravity": [
+      0.0,
+      0.0
+    ]
+  },
+  "boundaries": {
+    "xmin": {
+      "type": "wall"
+    },
+    "xmax": {
+      "type": "wall"
+    },
+    "ymin": {
+      "type": "wall"
+    },
+    "ymax": {
+      "type": "moving_wall",
+      "velocity": [
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "initial": {
+    "velocity": [
+      0.0,
+      0.0
+    ],
+    "pressure": 0.0
+  },
+  "solver": {
+    "algorithm": "SIMPLEC",
+    "scheme": "second_order_upwind",
+    "max_iterations": 2000,
+    "tolerance": 1e-05,
+    "relaxation": {
+      "pressure": 1.0,
+      "momentum": 0.9,
+      "turbulence": 0.8
+    },
+    "linear_solver": "auto"
+  },
+  "output": {
+    "formats": [
+      "json",
+      "csv"
+    ]
+  }
+}

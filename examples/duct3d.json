@@ -1,0 +1,104 @@
+{
+  "format": "physforge.case",
+  "format_version": "1.0",
+  "physics": "cfd",
+  "name": "square_duct_3d",
+  "description": "정사각형 단면 덕트의 3차원 층류. 마찰계수 fRe=56.9와 비교됩니다.",
+  "geometry": {
+    "type": "box",
+    "dimension": 3,
+    "origin": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "size": [
+      0.06,
+      0.01,
+      0.01
+    ],
+    "obstacles": []
+  },
+  "mesh": {
+    "cells": [
+      30,
+      12,
+      12
+    ],
+    "grading": [
+      {
+        "type": "uniform"
+      },
+      {
+        "type": "uniform"
+      },
+      {
+        "type": "uniform"
+      }
+    ]
+  },
+  "material": {
+    "name": "water",
+    "density": 998.2,
+    "viscosity": 0.0010016
+  },
+  "model": {
+    "flow": "incompressible",
+    "time": "steady",
+    "turbulence": "laminar",
+    "gravity": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "boundaries": {
+    "xmin": {
+      "type": "velocity_inlet",
+      "speed": 0.005,
+      "profile": "parabolic"
+    },
+    "xmax": {
+      "type": "pressure_outlet",
+      "pressure": 0.0
+    },
+    "ymin": {
+      "type": "wall"
+    },
+    "ymax": {
+      "type": "wall"
+    },
+    "zmin": {
+      "type": "wall"
+    },
+    "zmax": {
+      "type": "wall"
+    }
+  },
+  "initial": {
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "pressure": 0.0
+  },
+  "solver": {
+    "algorithm": "SIMPLEC",
+    "scheme": "second_order_upwind",
+    "max_iterations": 2000,
+    "tolerance": 1e-05,
+    "relaxation": {
+      "pressure": 1.0,
+      "momentum": 0.9,
+      "turbulence": 0.8
+    },
+    "linear_solver": "auto"
+  },
+  "output": {
+    "formats": [
+      "json",
+      "csv"
+    ]
+  }
+}

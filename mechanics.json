@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "air density",
+      "group": "materials",
+      "value": 1.225,
+      "unit": "kg/m^3",
+      "source": "International Standard Atmosphere / U.S. Standard Atmosphere 1976, sea level 15 C"
+    },
+    {
+      "name": "air dynamic viscosity",
+      "group": "materials",
+      "value": 1.7894e-05,
+      "unit": "Pa*s",
+      "source": "International Standard Atmosphere / U.S. Standard Atmosphere 1976, sea level 15 C"
+    },
+    {
+      "name": "water density",
+      "group": "materials",
+      "value": 998.2,
+      "unit": "kg/m^3",
+      "source": "IAPWS-95, 20 C, 101.325 kPa"
+    },
+    {
+      "name": "water dynamic viscosity",
+      "group": "materials",
+      "value": 0.0010016,
+      "unit": "Pa*s",
+      "source": "IAPWS 2008 viscosity formulation, 20 C, 101.325 kPa"
+    },
+    {
+      "name": "air 25C density (preset)",
+      "group": "materials",
+      "value": 1.184,
+      "unit": "kg/m^3",
+      "source": "standard air property table, 25 C 1 atm (e.g. Cengel & Cimbala, Fluid Mechanics, Table A-9)"
+    },
+    {
+      "name": "air 25C dynamic viscosity (preset)",
+      "group": "materials",
+      "value": 1.849e-05,
+      "unit": "Pa*s",
+      "source": "standard air property table, 25 C 1 atm (e.g. Cengel & Cimbala, Fluid Mechanics, Table A-9)"
+    },
+    {
+      "name": "water 15C density (preset)",
+      "group": "materials",
+      "value": 999.1,
+      "unit": "kg/m^3",
+      "source": "standard water property table, 15 C (e.g. Cengel & Cimbala, Table A-3)"
+    },
+    {
+      "name": "water 15C dynamic viscosity (preset)",
+      "group": "materials",
+      "value": 0.001138,
+      "unit": "Pa*s",
+      "source": "standard water property table, 15 C (e.g. Cengel & Cimbala, Table A-3)"
+    },
+    {
+      "name": "under-relaxation factor maximum",
+      "group": "solver",
+      "value": 1.0,
+      "source": "Patankar 1980, Numerical Heat Transfer and Fluid Flow, section 6.7"
+    },
+    {
+      "name": "under-relaxation factor must be above",
+      "group": "solver",
+      "value": 0.0,
+      "source": "Patankar 1980, Numerical Heat Transfer and Fluid Flow, section 6.7"
+    },
+    {
+      "name": "SIMPLE pressure relaxation",
+      "group": "solver",
+      "value": 0.3,
+      "source": "Ferziger & Peric, Computational Methods for Fluid Dynamics (alpha_p = 1 - alpha_u); open-source BaramFlow/OpenFOAM default fvSolution"
+    },
+    {
+      "name": "SIMPLE momentum relaxation",
+      "group": "solver",
+      "value": 0.7,
+      "source": "Ferziger & Peric, Computational Methods for Fluid Dynamics (alpha_p = 1 - alpha_u); open-source BaramFlow/OpenFOAM default fvSolution"
+    },
+    {
+      "name": "SIMPLEC pressure relaxation",
+      "group": "solver",
+      "value": 1.0,
+      "estimated": true
+    },
+    {
+      "name": "SIMPLEC momentum relaxation",
+      "group": "solver",
+      "value": 0.9,
+      "estimated": true
+    },
+    {
+      "name": "turbulence (k, omega) relaxation",
+      "group": "solver",
+      "value": 0.8,
+      "estimated": true
+    },
+    {
+      "name": "convergence tolerance (scaled residuals)",
+      "group": "solver",
+      "value": 1e-05,
+      "estimated": true
+    },
+    {
+      "name": "maximum iterations default",
+      "group": "solver",
+      "value": 2000,
+      "estimated": true
+    },
+    {
+      "name": "default convection scheme",
+      "group": "solver",
+      "value": "second_order_upwind",
+      "estimated": true
+    },
+    {
+      "name": "default algorithm in templates",
+      "group": "solver",
+      "value": "SIMPLEC",
+      "estimated": true
+    },
+    {
+      "name": "inlet turbulence intensity default",
+      "group": "boundary",
+      "value": 0.05,
+      "unit": "-",
+      "estimated": true
+    },
+    {
+      "name": "inlet turbulent viscosity ratio default",
+      "group": "boundary",
+      "value": 10.0,
+      "unit": "-",
+      "estimated": true
+    },
+    {
+      "name": "parabolic inlet peak / mean",
+      "group": "boundary",
+      "value": 1.5,
+      "source": "exact laminar plane Poiseuille solution"
+    },
+    {
+      "name": "1/7 power-law inlet peak / mean",
+      "group": "boundary",
+      "value": 1.142857,
+      "source": "mean of w^(1/7) over [0,1] = 7/8"
+    },
+    {
+      "name": "SST beta*",
+      "group": "turbulence",
+      "value": 0.09,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST a1",
+      "group": "turbulence",
+      "value": 0.31,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST alpha1",
+      "group": "turbulence",
+      "value": 0.5555556,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST beta1",
+      "group": "turbulence",
+      "value": 0.075,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST sigma_k1",
+      "group": "turbulence",
+      "value": 0.85,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST sigma_w1",
+      "group": "turbulence",
+      "value": 0.5,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST alpha2",
+      "group": "turbulence",
+      "value": 0.44,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST beta2",
+      "group": "turbulence",
+      "value": 0.0828,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST sigma_k2",
+      "group": "turbulence",
+      "value": 1.0,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST sigma_w2",
+      "group": "turbulence",
+      "value": 0.856,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "SST production limiter c1",
+      "group": "turbulence",
+      "value": 10.0,
+      "source": "Menter, Kuntz & Langtry 2003"
+    },
+    {
+      "name": "wall omega factor (omega = factor*nu/(beta1*y1^2))",
+      "group": "turbulence",
+      "value": 60.0,
+      "source": "Menter 1994"
+    },
+    {
+      "name": "result format version",
+      "group": "export",
+      "value": "1.2.0",
+      "source": "PhysForge design (docs/RESULT_FORMAT.md)"
+    },
+    {
+      "name": "case format version",
+      "group": "export",
+      "value": "1.0",
+      "source": "PhysForge design (docs/CASE_FORMAT.md)"
+    },
+    {
+      "name": "export unit system",
+      "group": "export",
+      "value": "SI",
+      "source": "user request"
+    },
+    {
+      "name": "export index order",
+      "group": "export",
+      "value": "x fastest: i + nx*j + nx*ny*k",
+      "source": "PhysForge design (docs/RESULT_FORMAT.md)"
+    },
+    {
+      "name": "stage order",
+      "group": "workflow",
+      "value": "geometry > mesh > setup > solve > results",
+      "source": "the user's description and photos"
+    },
+    {
+      "name": "linking a stage also links earlier stages",
+      "group": "workflow",
+      "value": true,
+      "estimated": true
+    },
+    {
+      "name": "turbulent Prandtl number",
+      "group": "energy",
+      "value": 0.85,
+      "source": "standard value (Kays & Crawford)"
+    },
+    {
+      "name": "default solid conductivity (aluminium)",
+      "group": "energy",
+      "value": 237.0,
+      "unit": "W/(m K)",
+      "source": "standard property tables (e.g. Cengel & Cimbala, Tables A-3, A-9)"
+    },
+    {
+      "name": "energy relaxation default",
+      "group": "energy",
+      "value": 1.0,
+      "estimated": true
+    },
+    {
+      "name": "air specific heat",
+      "group": "materials",
+      "value": 1007.0,
+      "unit": "J/(kg K)",
+      "source": "standard property tables (e.g. Cengel & Cimbala, Tables A-3, A-9)"
+    },
+    {
+      "name": "air conductivity",
+      "group": "materials",
+      "value": 0.02476,
+      "unit": "W/(m K)",
+      "source": "standard property tables (e.g. Cengel & Cimbala, Tables A-3, A-9)"
+    },
+    {
+      "name": "water specific heat",
+      "group": "materials",
+      "value": 4182.0,
+      "unit": "J/(kg K)",
+      "source": "standard property tables (e.g. Cengel & Cimbala, Tables A-3, A-9)"
+    },
+    {
+      "name": "water conductivity",
+      "group": "materials",
+      "value": 0.598,
+      "unit": "W/(m K)",
+      "source": "standard property tables (e.g. Cengel & Cimbala, Tables A-3, A-9)"
+    },
+    {
+      "name": "water thermal expansion 20C",
+      "group": "materials",
+      "value": 0.000207,
+      "unit": "1/K",
+      "source": "IAPWS-95"
+    },
+    {
+      "name": "wall function kappa",
+      "group": "turbulence",
+      "value": 0.41,
+      "source": "log law (von Karman constant)"
+    },
+    {
+      "name": "wall function B",
+      "group": "turbulence",
+      "value": 5.2,
+      "source": "log law constant"
+    },
+    {
+      "name": "wall function log-layer switch y+",
+      "group": "turbulence",
+      "value": 11.06,
+      "source": "intersection of u+=y+ and the log law"
+    },
+    {
+      "name": "focus grading growth default",
+      "group": "mesh",
+      "value": 1.1,
+      "estimated": true
+    },
+    {
+      "name": "STEP tessellation tolerance (fraction of diagonal)",
+      "group": "geometry",
+      "value": 0.002,
+      "estimated": true
+    },
+    {
+      "name": "CFX import solid detection factor",
+      "group": "interop",
+      "value": 2.5,
+      "estimated": true
+    },
+    {
+      "name": "CFX import neighbours",
+      "group": "interop",
+      "value": 8,
+      "estimated": true
+    },
+    {
+      "name": "DXF curve flattening tolerance (fraction of curve size)",
+      "group": "geometry",
+      "value": 2e-05,
+      "estimated": true
+    },
+    {
+      "name": "DXF line joining tolerance (fraction of piece size)",
+      "group": "geometry",
+      "value": 1e-06,
+      "estimated": true
+    },
+    {
+      "name": "DXF arc piece angle (exact rational quadratic)",
+      "group": "geometry",
+      "value": 90,
+      "unit": "deg",
+      "source": "Piegl & Tiller, The NURBS Book (1997), ch. 7: conic arcs as rational quadratic Bezier"
+    },
+    {
+      "name": "DXF kernel fuzzy tolerance (fraction of cluster size)",
+      "group": "geometry",
+      "value": 1e-09,
+      "estimated": true
+    },
+    {
+      "name": "DXF kernel frame size",
+      "group": "geometry",
+      "value": 1024.0,
+      "estimated": true
+    },
+    {
+      "name": "DXF kernel cluster distance (fraction of part size)",
+      "group": "geometry",
+      "value": 0.0001,
+      "estimated": true
+    },
+    {
+      "name": "DXF kernel piece turning limit",
+      "group": "geometry",
+      "value": 1.5707963267948966,
+      "unit": "rad",
+      "source": "a planar curve turning by less than pi cannot cross itself; the control polygon bounds the curve's turning (variation diminishing property)"
+    },
+    {
+      "name": "DXF kernel tiny closed shape threshold (fraction of cluster size)",
+      "group": "geometry",
+      "value": 1e-08,
+      "estimated": true
+    },
+    {
+      "name": "DXF merged tiny outline size (fraction of the largest outline)",
+      "group": "geometry",
+      "value": 1e-07,
+      "estimated": true
+    },
+    {
+      "name": "DXF kernel gathering distances (x merged tiny outline size)",
+      "group": "geometry",
+      "value": [
+        0.0,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "estimated": true
+    },
+    {
+      "name": "DXF kernel tries to find the spots that must be gathered",
+      "group": "geometry",
+      "value": 60,
+      "estimated": true
+    },
+    {
+      "name": "DXF kernel thin plate slope (parting of two lines from one spot / their length)",
+      "group": "geometry",
+      "value": 0.1,
+      "estimated": true
+    },
+    {
+      "name": "DXF kernel line directions",
+      "group": "geometry",
+      "value": 8,
+      "estimated": true
+    },
+    {
+      "name": "aluminium 6061 Young's modulus",
+      "group": "mechanical",
+      "value": 68900000000.0,
+      "unit": "Pa",
+      "source": "handbook values as commonly tabulated (e.g. ASM Metals Handbook, MatWeb)"
+    },
+    {
+      "name": "aluminium 6061 Poisson's ratio",
+      "group": "mechanical",
+      "value": 0.33,
+      "source": "handbook values as commonly tabulated (e.g. ASM Metals Handbook, MatWeb)"
+    },
+    {
+      "name": "aluminium 6061 density",
+      "group": "mechanical",
+      "value": 2700.0,
+      "unit": "kg/m^3",
+      "source": "handbook values as commonly tabulated (e.g. ASM Metals Handbook, MatWeb)"
+    },
+    {
+      "name": "steel Young's modulus",
+      "group": "mechanical",
+      "value": 200000000000.0,
+      "unit": "Pa",
+      "source": "handbook values as commonly tabulated (e.g. ASM Metals Handbook, MatWeb)"
+    },
+    {
+      "name": "steel Poisson's ratio",
+      "group": "mechanical",
+      "value": 0.3,
+      "source": "handbook values as commonly tabulated (e.g. ASM Metals Handbook, MatWeb)"
+    },
+    {
+      "name": "steel density",
+      "group": "mechanical",
+      "value": 7850.0,
+      "unit": "kg/m^3",
+      "source": "handbook values as commonly tabulated (e.g. ASM Metals Handbook, MatWeb)"
+    },
+    {
+      "name": "PLA Young's modulus",
+      "group": "mechanical",
+      "value": 3000000000.0,
+      "unit": "Pa",
+      "estimated": true
+    },
+    {
+      "name": "PLA Poisson's ratio",
+      "group": "mechanical",
+      "value": 0.35,
+      "estimated": true
+    },
+    {
+      "name": "PLA density",
+      "group": "mechanical",
+      "value": 1240.0,
+      "unit": "kg/m^3",
+      "estimated": true
+    },
+    {
+      "name": "ABS Young's modulus",
+      "group": "mechanical",
+      "value": 2200000000.0,
+      "unit": "Pa",
+      "estimated": true
+    },
+    {
+      "name": "ABS Poisson's ratio",
+      "group": "mechanical",
+      "value": 0.35,
+      "estimated": true
+    },
+    {
+      "name": "ABS density",
+      "group": "mechanical",
+      "value": 1050.0,
+      "unit": "kg/m^3",
+      "estimated": true
+    },
+    {
+      "name": "damping ratio default",
+      "group": "mechanical",
+      "value": 0.02,
+      "estimated": true
+    },
+    {
+      "name": "unknowns up to which the structure is factorised directly",
+      "group": "mechanical",
+      "value": 20000,
+      "estimated": true
+    },
+    {
+      "name": "CMA-ES first spread, population and update rates",
+      "group": "identification",
+      "value": "4 + floor(3 ln n)",
+      "source": "Hansen, The CMA Evolution Strategy: A Tutorial, arXiv:1604.00772 (default strategy parameters)"
+    },
+    {
+      "name": "global search evaluations per unknown",
+      "group": "identification",
+      "value": 150,
+      "estimated": true
+    },
+    {
+      "name": "global search starts",
+      "group": "identification",
+      "value": 3,
+      "estimated": true
+    },
+    {
+      "name": "loss scale (soft L1), noise standard deviations",
+      "group": "identification",
+      "value": 3.0,
+      "estimated": true
+    },
+    {
+      "name": "local iterations",
+      "group": "identification",
+      "value": 30,
+      "estimated": true
+    },
+    {
+      "name": "finite-difference step (fraction of the range)",
+      "group": "identification",
+      "value": 0.002,
+      "estimated": true
+    },
+    {
+      "name": "finite-difference step, mechanical",
+      "group": "identification",
+      "value": 0.005,
+      "estimated": true
+    },
+    {
+      "name": "finite-difference step, cfd",
+      "group": "identification",
+      "value": 0.02,
+      "estimated": true
+    },
+    {
+      "name": "step multiples compared",
+      "group": "identification",
+      "value": [
+        1,
+        3,
+        9
+      ],
+      "estimated": true
+    },
+    {
+      "name": "slopes less sure than this are measured over longer steps",
+      "group": "identification",
+      "value": 0.3,
+      "estimated": true
+    },
+    {
+      "name": "longest finite-difference step (fraction of the range)",
+      "group": "identification",
+      "value": 0.1,
+      "estimated": true
+    },
+    {
+      "name": "part of a segment a calculation may miss at its ends",
+      "group": "identification",
+      "value": 0.05,
+      "estimated": true
+    },
+    {
+      "name": "half widths beyond a limit that are not accepted",
+      "group": "identification",
+      "value": 1.5,
+      "estimated": true
+    },
+    {
+      "name": "weight of the slopes' possible error",
+      "group": "identification",
+      "value": 2.0,
+      "estimated": true
+    },
+    {
+      "name": "jumps: ratio of the distances looked at",
+      "group": "identification",
+      "value": 3.0,
+      "estimated": true
+    },
+    {
+      "name": "jumps: left over in a smooth model (standard deviations of the noise)",
+      "group": "identification",
+      "value": 0.15,
+      "estimated": true
+    },
+    {
+      "name": "jumps: part of the next distance's curvature allowed",
+      "group": "identification",
+      "value": 0.2,
+      "estimated": true
+    },
+    {
+      "name": "jumps: part of what a distance does allowed",
+      "group": "identification",
+      "value": 0.3,
+      "estimated": true
+    },
+    {
+      "name": "jumps: looked at until the model has changed by this many times the remaining error",
+      "group": "identification",
+      "value": 3.0,
+      "estimated": true
+    },
+    {
+      "name": "jumps: error of the slopes allowed (part of one standard deviation's effect)",
+      "group": "identification",
+      "value": 0.3,
+      "estimated": true
+    },
+    {
+      "name": "cloud: widest (standard deviation / range)",
+      "group": "identification",
+      "value": 0.1,
+      "estimated": true
+    },
+    {
+      "name": "cloud: largest share of the jumps in the information",
+      "group": "identification",
+      "value": 0.1,
+      "estimated": true
+    },
+    {
+      "name": "cloud: smallest ratio of its variance between rounds",
+      "group": "identification",
+      "value": 0.25,
+      "estimated": true
+    },
+    {
+      "name": "cloud: settled below this part of the standard deviation",
+      "group": "identification",
+      "value": 0.3,
+      "estimated": true
+    },
+    {
+      "name": "cloud: most rounds",
+      "group": "identification",
+      "value": 14,
+      "estimated": true
+    },
+    {
+      "name": "looking around: first distance (standard deviations of the answer)",
+      "group": "identification",
+      "value": 4.0,
+      "estimated": true
+    },
+    {
+      "name": "looking around: part of the expected change that has to be seen",
+      "group": "identification",
+      "value": 0.7,
+      "estimated": true
+    },
+    {
+      "name": "looking around: parts of the distance at which the mean is taken",
+      "group": "identification",
+      "value": [0.7, 0.8, 0.9, 1.1],
+      "estimated": true
+    },
+    {
+      "name": "cloud: deepest accidental hollow (minus log likelihood)",
+      "group": "identification",
+      "value": 20.0,
+      "estimated": true
+    },
+    {
+      "name": "search range as weak knowledge (standard deviation / range)",
+      "group": "identification",
+      "value": 0.5,
+      "estimated": true
+    },
+    {
+      "name": "pull towards the initial values in the global search",
+      "group": "identification",
+      "value": 0.03,
+      "estimated": true
+    },
+    {
+      "name": "parts for the left-out check",
+      "group": "identification",
+      "value": 5,
+      "estimated": true
+    },
+    {
+      "name": "wanted precision (95 % half width / value)",
+      "group": "identification",
+      "value": 0.2,
+      "estimated": true
+    },
+    {
+      "name": "misfit limit (remaining error / noise)",
+      "group": "identification",
+      "value": 3.0,
+      "estimated": true
+    },
+    {
+      "name": "prior limit (standard deviations)",
+      "group": "identification",
+      "value": 3.0,
+      "estimated": true
+    },
+    {
+      "name": "share of left-out records that must improve",
+      "group": "identification",
+      "value": 0.6666666666666666,
+      "estimated": true
+    },
+    {
+      "name": "motion time step default",
+      "group": "motion",
+      "value": 0.002,
+      "unit": "s",
+      "source": "MuJoCo documentation, default of option/timestep"
+    },
+    {
+      "name": "length of the record used for its starting state",
+      "group": "motion",
+      "value": 0.15,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "corrections of the starting state, at most",
+      "group": "motion",
+      "value": 12,
+      "estimated": true
+    },
+    {
+      "name": "inertia added to a joint that follows its record, times the largest inertia of the model",
+      "group": "motion",
+      "value": 10000.0,
+      "estimated": true
+    },
+    {
+      "name": "time given to a vehicle to settle, at most",
+      "group": "motion",
+      "value": 5.0,
+      "unit": "s",
+      "estimated": true
+    },
+    {
+      "name": "time simulated before a segment of a vehicle",
+      "group": "motion",
+      "value": 1.0,
+      "unit": "s",
+      "estimated": true
+    }
+  ]
+}

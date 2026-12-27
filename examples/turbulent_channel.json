@@ -1,0 +1,94 @@
+{
+  "format": "physforge.case",
+  "format_version": "1.0",
+  "physics": "cfd",
+  "name": "turbulent_half_channel_air",
+  "description": "높이 0.1 m 채널의 아래 절반(위는 대칭면). 벽 근처 격자를 촘촘히 했습니다.",
+  "geometry": {
+    "type": "box",
+    "dimension": 2,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      3.0,
+      0.05
+    ],
+    "obstacles": []
+  },
+  "mesh": {
+    "cells": [
+      40,
+      60
+    ],
+    "grading": [
+      {
+        "type": "uniform"
+      },
+      {
+        "type": "wall_refined",
+        "first_cell": 6e-05,
+        "side": "min"
+      }
+    ]
+  },
+  "material": {
+    "name": "air",
+    "density": 1.225,
+    "viscosity": 1.7894e-05
+  },
+  "model": {
+    "flow": "incompressible",
+    "time": "steady",
+    "turbulence": "k-omega-sst",
+    "gravity": [
+      0.0,
+      0.0
+    ]
+  },
+  "boundaries": {
+    "xmin": {
+      "type": "velocity_inlet",
+      "speed": 10.0,
+      "profile": "power_1_7",
+      "turbulence_intensity": 0.05,
+      "viscosity_ratio": 10.0
+    },
+    "xmax": {
+      "type": "pressure_outlet",
+      "pressure": 0.0
+    },
+    "ymin": {
+      "type": "wall"
+    },
+    "ymax": {
+      "type": "symmetry"
+    }
+  },
+  "initial": {
+    "velocity": [
+      10.0,
+      0.0
+    ],
+    "pressure": 0.0
+  },
+  "solver": {
+    "algorithm": "SIMPLEC",
+    "scheme": "second_order_upwind",
+    "max_iterations": 3000,
+    "tolerance": 1e-05,
+    "relaxation": {
+      "pressure": 1.0,
+      "momentum": 0.9,
+      "turbulence": 0.8
+    },
+    "linear_solver": "auto"
+  },
+  "output": {
+    "formats": [
+      "json",
+      "csv"
+    ]
+  }
+}

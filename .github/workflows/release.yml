@@ -1,0 +1,65 @@
+# Builds PhysForge for Windows and Linux and, for a version tag (v0.3.0), makes the GitHub release
+# with the files of both. Started by hand (Actions -> release -> Run workflow) it only builds.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        # the older Ubuntu: programs built there also run on newer ones, not the other way round
+        os: [windows-2022, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r packaging/build_requirements.txt
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        run: python packaging/build_release.py
+      - name: Build (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb fonts-nanum
+          xvfb-run -a python packaging/build_release.py
+          sudo apt-get install -y ./release/PhysForge-*-linux-amd64.deb
+          physforge-cli modules
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ runner.os }}
+          path: release/PhysForge-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: release
+          merge-multiple: true
+      - run: python packaging/build_release.py --checksums
+      - run: python packaging/publish_github.py --release-files --yes --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

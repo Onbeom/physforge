@@ -1,0 +1,90 @@
+{
+  "format": "physforge.case",
+  "format_version": "1.0",
+  "physics": "cfd",
+  "name": "channel_air",
+  "description": "두 평판 사이로 공기가 흐릅니다. 출구 쪽에서 포물선 속도 분포가 됩니다.",
+  "geometry": {
+    "type": "box",
+    "dimension": 2,
+    "origin": [
+      0.0,
+      0.0
+    ],
+    "size": [
+      0.2,
+      0.02
+    ],
+    "obstacles": []
+  },
+  "mesh": {
+    "cells": [
+      80,
+      20
+    ],
+    "grading": [
+      {
+        "type": "uniform"
+      },
+      {
+        "type": "uniform"
+      }
+    ]
+  },
+  "material": {
+    "name": "air",
+    "density": 1.225,
+    "viscosity": 1.7894e-05
+  },
+  "model": {
+    "flow": "incompressible",
+    "time": "steady",
+    "turbulence": "laminar",
+    "gravity": [
+      0.0,
+      0.0
+    ]
+  },
+  "boundaries": {
+    "xmin": {
+      "type": "velocity_inlet",
+      "speed": 0.1,
+      "profile": "uniform"
+    },
+    "xmax": {
+      "type": "pressure_outlet",
+      "pressure": 0.0
+    },
+    "ymin": {
+      "type": "wall"
+    },
+    "ymax": {
+      "type": "wall"
+    }
+  },
+  "initial": {
+    "velocity": [
+      0.0,
+      0.0
+    ],
+    "pressure": 0.0
+  },
+  "solver": {
+    "algorithm": "SIMPLEC",
+    "scheme": "second_order_upwind",
+    "max_iterations": 2000,
+    "tolerance": 1e-05,
+    "relaxation": {
+      "pressure": 1.0,
+      "momentum": 0.9,
+      "turbulence": 0.8
+    },
+    "linear_solver": "auto"
+  },
+  "output": {
+    "formats": [
+      "json",
+      "csv"
+    ]
+  }
+}

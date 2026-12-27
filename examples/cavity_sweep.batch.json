@@ -1,0 +1,13 @@
+{
+  "format": "physforge.batch",
+  "format_version": "1.0",
+  "base_case": "cavity.json",
+  "sweep": {
+    "boundaries.ymax.velocity[0]": [0.5, 1.0, 2.0]
+  },
+  "cases": [
+    {"name": "cavity_Re400", "set": {"material.viscosity": 0.0025, "mesh.cells": [64, 64]}}
+  ],
+  "output_dir": "batch_results",
+  "jobs": 2
+}

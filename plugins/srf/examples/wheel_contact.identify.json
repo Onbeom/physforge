@@ -1,0 +1,20 @@
+{"format": "physforge.identify", "format_version": "1.0", "name": "wheel_contact",
+ "note": "두 단계로 푼다. 몸: 잰 바퀴 각대로 굴려 치수 · 마찰만 본다 (명령의 지연 · 모터가 섞이지 않는다). 모터: 그 값을 두고 명령 → 바퀴를 본다 (지연은 움직임마다 따로 맞춘다). prior 는 자로 잰 치수로 바꾼다. step 0.1: 빠른 움직임에서는 바퀴가 튀고 미끄러져 값을 아주 조금 바꿔도 끝 방향이 0.3도쯤 떨린다. 걸음이 작으면 기울기가 그 떨림에 묻혀 엉뚱한 곳에서 멈춘다",
+ "forward": {"type": "external", "command": ["build/srf_forward", "--free-delay"]},
+ "measurements": ["measurements/*/measurement.json"],
+ "segments": ["rot_*", "str_*", "mix_*", "back_*"],
+ "columns": {"q.joint*": {"use": false}, "dq.*": {"use": false}, "i.joint*": {"use": false}},
+ "method": {"global": "none", "step": 0.1},
+ "stages": [
+  {"name": "몸",
+   "columns": {"q.wheel_*": {"role": "input"}},
+   "unknowns": [
+    {"path": "geom.wheel_left_link.radius", "initial": 0.033, "min": 0.031, "max": 0.035, "precision": 0.0003, "prior": {"value": 0.033, "sigma": 0.0005}, "also": ["geom.wheel_right_link.radius"]},
+    {"path": "body.wheel_left_link.pos_y", "initial": 0.144, "min": 0.135, "max": 0.155, "precision": 0.0015, "prior": {"value": 0.144, "sigma": 0.002}, "also": [{"path": "body.wheel_right_link.pos_y", "factor": -1}]},
+    {"path": "geom.wheel_left_link.friction", "initial": 1.0, "min": 0.3, "max": 1.5, "also": ["geom.wheel_right_link.friction"]},
+    {"path": "world.floor.friction", "initial": 0.3, "min": 0.02, "max": 0.6},
+    {"path": "joint.wheel_left_joint.damping", "initial": 0.05, "min": 0.005, "max": 0.5, "also": ["joint.wheel_right_joint.damping"]}]},
+  {"name": "모터",
+   "note": "한 움직임 안에서도 출발과 정지의 지연이 달라 엔코더 잡음(0.0015 rad)까지는 맞을 수 없다. sigma 0.03 = 그 흔들림(구간마다 0.02 ~ 0.03 rad)",
+   "columns": {"x": {"use": false}, "y": {"use": false}, "yaw": {"use": false}, "i.*": {"use": false}, "q.wheel_*": {"sigma": 0.03}},
+   "unknowns": [{"path": "actuator.wheel_left.kv", "initial": 2.0, "min": 0.3, "max": 6.0, "also": ["actuator.wheel_right.kv"]}]}]}
